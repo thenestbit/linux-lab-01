@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+mkdir -p LAB1/STEP1
+cp res1 LAB1/STEP1/
+cp res1 LAB1/
+rm res1
+
+{
+    find LAB1 | LC_ALL=C sort
+    echo 'Таким был файл res1:'
+    cat LAB1/res1
+    echo 'Конец файла res1'
+} > res2
+
+find LAB1 -type f -name res1 -delete
